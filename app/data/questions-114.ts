@@ -1,6 +1,19 @@
 import { makeQuestion } from "./question-factory";
 import type { BiologyQuestion } from "./types";
 
+const bleedingTimeQuestionGroup: NonNullable<BiologyQuestion["questionGroup"]> = {
+  id: "cap-114-nature-group-45-46",
+  title: "出血時間檢查",
+  memberOriginalNumbers: [45, 46],
+  sharedStem: "小花到醫院做出血時間檢查。以針刺耳垂使其出血，等 30 秒後用濾紙接觸耳垂，之後每隔 30 秒再接觸一次，直到出血停止。圖（二十七）中的每個黑點代表一次接觸濾紙時留下的出血範圍。表（十二）列出檢查的參考數值與判定方式。",
+  sharedFigure: {
+    src: "/questions/114/q45-46-bleeding.webp",
+    alt: "圖（二十七）：濾紙上依序留下 11 個出血斑點。表（十二）：低於 1 分鐘為過短，須進一步檢查；1 至 5 分鐘為容許範圍；超過 5 分鐘為過長，可能與 X 減少症或其他凝血因子異常有關。本檢測僅供參考，須再以其他方式確認診斷。",
+    width: 1414,
+    height: 479,
+  },
+};
+
 export const questions114: BiologyQuestion[] = [
   makeQuestion({
     year: 114, number: 3, chapterId: "ecology", topic: "生物間的交互作用",
@@ -117,8 +130,8 @@ export const questions114: BiologyQuestion[] = [
   }),
   makeQuestion({
     year: 114, number: 45, chapterId: "transport", topic: "血液凝固",
-    stem: "小花接受出血時間檢查：刺耳垂後每隔 30 秒以濾紙接觸，直到出血停止。圖表為她的紀錄與參考判定。僅根據初步結果，下列推論何者最合理？",
-    figure: { src: "/questions/114/q45-46-bleeding.webp", alt: "官方題圖與表：出血斑點紀錄，以及出血時間與可能狀況的參考資料。", width: 1080, height: 355 },
+    questionGroup: bleedingTimeQuestionGroup,
+    stem: "僅根據小花檢測的初步結果，下列推論何者最合理？",
     options: ["出血時間過短，須進一步檢查", "出血時間於容許範圍內，可能無異常", "出血時間於容許範圍內，但可能罹患 X 減少症或其他凝血因子異常", "出血時間過長，可能罹患 X 減少症或其他凝血因子異常"],
     answer: "D", passRate: 0.65, discrimination: 0.47,
     summary: "濾紙共留下多次血跡，換算超過五分鐘，屬出血時間過長。",
@@ -128,8 +141,8 @@ export const questions114: BiologyQuestion[] = [
   }),
   makeQuestion({
     year: 114, number: 46, chapterId: "transport", topic: "血液凝固",
-    stem: "承上題出血時間檢查資料，表中的 X 最可能為下列何者？",
-    figure: { src: "/questions/114/q45-46-bleeding.webp", alt: "官方題圖與表：出血斑點紀錄，以及出血時間與可能狀況的參考資料。", width: 1080, height: 355 },
+    questionGroup: bleedingTimeQuestionGroup,
+    stem: "表中的 X 最可能為下列何者？",
     options: ["淋巴", "白血球", "紅血球", "血小板"],
     answer: "D", passRate: 0.72, discrimination: 0.55,
     summary: "血小板參與形成血小板栓並啟動凝血，數量不足會延長出血時間。",

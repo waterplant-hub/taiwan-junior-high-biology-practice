@@ -44,13 +44,7 @@ test("user-supplied food-web replacements retain expected files and dimensions",
 
 test("unit 04–11 review preserves all question data and the prior 107 explanations", () => {
   const hash = value => createHash("sha256").update(JSON.stringify(value)).digest("hex");
-  // The later user-supplied replacements only change these image dimensions.
-  const oldSizes = {"basic-90-second-nature-33":[310,355], "basic-94-second-nature-29":[1327,1186], "basic-93-first-nature-20":[1254,1254]};
-  const baseline = questions.map(({ explanation, ...rest }) => {
-    const old = oldSizes[rest.id];
-    return old ? {...rest, figure: {...rest.figure, width: old[0], height: old[1]}} : rest;
-  });
-  assert.equal(hash(baseline), "3202265d9f3dfe9a88b71175fbb7cdab66a8335fb38e7e6b06b0527b87be0e99");
+  assert.equal(hash(questions.map(({ explanation, ...rest }) => rest)), "2e95fc2d3e48be7a47784d89aeccf025473d3de5605f6bc4340e77749cb00870");
   const prior = questions.filter(q => !unit04To11ReviewedChapters.includes(q.chapterId));
   assert.equal(prior.length, 107);
   assert.equal(hash(prior.map(q => q.explanation)), "1f9dfa11e9b43c5a02f78b3147d90ee97c78e7c10f7994db7042f422b172a145");
@@ -179,4 +173,21 @@ test("chapter and subsection pools contain whole groups, including single-questi
   assert.equal(questionById["cap-110-nature-48"].chapterId, "evolution");
   assert.equal(questionById["cap-110-nature-48"].aiMetadata.curriculum.currentStatus, "舊課綱限定");
   assert.equal(questionById["basic-98-first-nature-55"].chapterId, "evolution");
+});
+
+test("114 CAP questions 45 and 46 share the complete bleeding-time passage and figure", () => {
+  const ids = ["cap-114-nature-45", "cap-114-nature-46"];
+  const [first, second] = ids.map(id => questionById[id]);
+  const group = first.questionGroup;
+  assert.ok(group);
+  assert.deepEqual(second.questionGroup, group);
+  assert.deepEqual(group.memberOriginalNumbers, [45, 46]);
+  assert.match(group.sharedStem, /每隔 30 秒.*濾紙.*表（十二）/);
+  assert.ok(readFileSync(new URL(`../public${group.sharedFigure.src}`, import.meta.url)).length);
+
+  const chapter = questions.filter(question => question.chapterId === "transport");
+  const session = buildSessionQuestions(chapter, "chapter", chapter.length);
+  const firstIndex = session.findIndex(({ question }) => question.id === first.id);
+  assert.ok(firstIndex >= 0);
+  assert.deepEqual(session.slice(firstIndex, firstIndex + 2).map(({ question }) => question.id), ids);
 });

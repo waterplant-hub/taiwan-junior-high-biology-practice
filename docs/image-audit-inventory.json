@@ -308,24 +308,24 @@
         {
           "id": "cap-114-nature-45",
           "chapter": "transport",
-          "field": "figure",
-          "width": 1080,
-          "height": 355
+          "field": "questionGroup.sharedFigure",
+          "width": 1414,
+          "height": 479
         },
         {
           "id": "cap-114-nature-46",
           "chapter": "transport",
-          "field": "figure",
-          "width": 1080,
-          "height": 355
+          "field": "questionGroup.sharedFigure",
+          "width": 1414,
+          "height": 479
         }
       ],
-      "sha256": "2117fd3905097e529128abd77fcf96d1b3089f3eea382a739ba396a11075eacf",
+      "sha256": "5e8de667f541916b8755cb7171398d2eedd6200abadc99e400df701d2b836436",
       "pixels": [
-        1080,
-        355
+        1414,
+        479
       ],
-      "bytes": 25954,
+      "bytes": 36658,
       "format": "webp",
       "reviewStatus": "not-visually-reviewed"
     },
